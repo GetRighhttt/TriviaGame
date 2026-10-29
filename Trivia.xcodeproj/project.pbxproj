@@ -7,12 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A20000000000000000000001 /* TriviaSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* TriviaSettings.swift */; };
+		A20000000000000000000003 /* CategoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* CategoryStore.swift */; };
+		A10000000000000000000001 /* TriviaService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* TriviaService.swift */; };
 		115E2719292271E200A439BF /* TriviaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115E2718292271E200A439BF /* TriviaApp.swift */; };
 		115E271B292271E200A439BF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115E271A292271E200A439BF /* ContentView.swift */; };
 		115E271D292271E400A439BF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 115E271C292271E400A439BF /* Assets.xcassets */; };
 		115E2720292271E400A439BF /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 115E271F292271E400A439BF /* Preview Assets.xcassets */; };
-		115E2728292272EC00A439BF /* UniversalButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115E2727292272EC00A439BF /* UniversalButton.swift */; };
-		115E272B2922823400A439BF /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115E272A2922823400A439BF /* Extensions.swift */; };
+		115E2728292272EC00A439BF /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115E2727292272EC00A439BF /* PrimaryButton.swift */; };
+		115E272B2922823400A439BF /* Text+TriviaStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115E272A2922823400A439BF /* Text+TriviaStyle.swift */; };
 		115E272D2922832C00A439BF /* QuestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115E272C2922832C00A439BF /* QuestionView.swift */; };
 		115E272F292284CF00A439BF /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115E272E292284CF00A439BF /* ProgressBar.swift */; };
 		115E27322922898600A439BF /* Answer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115E27312922898600A439BF /* Answer.swift */; };
@@ -24,13 +27,16 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A20000000000000000000002 /* TriviaSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriviaSettings.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* CategoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000002 /* TriviaService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriviaService.swift; sourceTree = "<group>"; };
 		115E2715292271E200A439BF /* Trivia.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Trivia.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		115E2718292271E200A439BF /* TriviaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriviaApp.swift; sourceTree = "<group>"; };
 		115E271A292271E200A439BF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		115E271C292271E400A439BF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		115E271F292271E400A439BF /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		115E2727292272EC00A439BF /* UniversalButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UniversalButton.swift; sourceTree = "<group>"; };
-		115E272A2922823400A439BF /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		115E2727292272EC00A439BF /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
+		115E272A2922823400A439BF /* Text+TriviaStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Text+TriviaStyle.swift"; sourceTree = "<group>"; };
 		115E272C2922832C00A439BF /* QuestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionView.swift; sourceTree = "<group>"; };
 		115E272E292284CF00A439BF /* ProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar.swift; sourceTree = "<group>"; };
 		115E27312922898600A439BF /* Answer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Answer.swift; sourceTree = "<group>"; };
@@ -52,6 +58,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A10000000000000000000003 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000002 /* TriviaService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
 		115E270C292271E200A439BF = {
 			isa = PBXGroup;
 			children = (
@@ -72,13 +86,15 @@
 			isa = PBXGroup;
 			children = (
 				115E27302922896F00A439BF /* Models */,
+				A10000000000000000000003 /* Services */,
 				115E27292922741800A439BF /* Views */,
-				115E2726292272D200A439BF /* Component */,
+				115E2726292272D200A439BF /* Components */,
 				115E2718292271E200A439BF /* TriviaApp.swift */,
 				115E271C292271E400A439BF /* Assets.xcassets */,
 				115E271E292271E400A439BF /* Preview Content */,
-				115E272A2922823400A439BF /* Extensions.swift */,
+				115E272A2922823400A439BF /* Text+TriviaStyle.swift */,
 				115E27392922992900A439BF /* TriviaManager.swift */,
+				A20000000000000000000004 /* CategoryStore.swift */,
 			);
 			path = Trivia;
 			sourceTree = "<group>";
@@ -91,14 +107,14 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
-		115E2726292272D200A439BF /* Component */ = {
+		115E2726292272D200A439BF /* Components */ = {
 			isa = PBXGroup;
 			children = (
-				115E2727292272EC00A439BF /* UniversalButton.swift */,
+				115E2727292272EC00A439BF /* PrimaryButton.swift */,
 				115E272E292284CF00A439BF /* ProgressBar.swift */,
 				115E273329228A5500A439BF /* AnswerView.swift */,
 			);
-			path = Component;
+			path = Components;
 			sourceTree = "<group>";
 		};
 		115E27292922741800A439BF /* Views */ = {
@@ -117,6 +133,7 @@
 			children = (
 				115E27312922898600A439BF /* Answer.swift */,
 				115E27372922933E00A439BF /* Trivia.swift */,
+				A20000000000000000000002 /* TriviaSettings.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -192,17 +209,20 @@
 			buildActionMask = 2147483647;
 			files = (
 				11FB297C2922C681002C9801 /* SplashScreen.swift in Sources */,
+				A10000000000000000000001 /* TriviaService.swift in Sources */,
+				A20000000000000000000001 /* TriviaSettings.swift in Sources */,
+				A20000000000000000000003 /* CategoryStore.swift in Sources */,
 				115E272D2922832C00A439BF /* QuestionView.swift in Sources */,
 				115E27362922913200A439BF /* TriviaView.swift in Sources */,
 				115E27382922933E00A439BF /* Trivia.swift in Sources */,
-				115E2728292272EC00A439BF /* UniversalButton.swift in Sources */,
+				115E2728292272EC00A439BF /* PrimaryButton.swift in Sources */,
 				115E273A2922992900A439BF /* TriviaManager.swift in Sources */,
 				115E271B292271E200A439BF /* ContentView.swift in Sources */,
 				115E27322922898600A439BF /* Answer.swift in Sources */,
 				115E2719292271E200A439BF /* TriviaApp.swift in Sources */,
 				115E272F292284CF00A439BF /* ProgressBar.swift in Sources */,
 				115E273429228A5500A439BF /* AnswerView.swift in Sources */,
-				115E272B2922823400A439BF /* Extensions.swift in Sources */,
+				115E272B2922823400A439BF /* Text+TriviaStyle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

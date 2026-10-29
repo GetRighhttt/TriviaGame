@@ -1,9 +1,62 @@
-# TriviaGame
-<p>Created a trivia game to learn how to code using SwiftUI!.
-It consists of a splash screen with repeated animation, and
-also incorporates an api to load questions about Cartoons. I
-learned a lot in building this project.</p>
+# Trivia
 
+A SwiftUI trivia game I built while learning iOS development. Players choose the number of questions, category, question type, and difficulty. Each round loads questions from Open Trivia DB, shuffles the answers, and shows the final score.
 
+## Run the app
 
-<img width="440" alt="Screen Recording 2022-11-14" src="https://user-images.githubusercontent.com/105057858/201753633-d30b3acb-2619-4cd9-9b70-b7c50ce67d3d.mov">
+1. Open `Trivia.xcodeproj` in Xcode.
+2. Choose the `Trivia` scheme and an iPhone or iPad simulator.
+3. Run the app. It requires iOS 16.1 or later and an internet connection to load questions.
+
+For a physical device, select your signing team in the app target's Signing & Capabilities settings. No API key or third-party dependencies are needed.
+
+## Project layout
+
+- `Trivia/Models`: decoded questions, answer choices, categories, and game settings.
+- `Trivia/Services`: the Open Trivia DB request, response checks, and request errors.
+- `Trivia/TriviaManager.swift`: loading, answer selection, scoring, and question progress. Changes to game state run on the main actor.
+- `Trivia/CategoryStore.swift`: category loading and retry state for the setup screen.
+- `Trivia/Views`: the splash screen, home screen, game, and results.
+- `Trivia/Components`: answer buttons, primary button labels, and the progress bar.
+- `Trivia/Text+TriviaStyle.swift`: shared text styles.
+- `Tests/TriviaCoreTests`: game state and network response tests.
+
+The Xcode project compiles the app directly. `Package.swift` makes the models, service, and game state available to tests on macOS without an iOS simulator.
+
+## Game behavior
+
+The setup screen accepts a whole number from 1 to 50, with shortcuts for 10, 20, 30, and 50 questions. Tap the number to enter a custom count. Categories open in a searchable sheet; format and difficulty use selection buttons. The play button stays disabled for empty, invalid, or out-of-range input. Categories load from the API and include an All categories option. If category loading fails, players can retry or play with all categories.
+
+Question types are Mixed, Multiple choice, and True or false. Difficulty can be Any difficulty, Easy, Medium, or Hard. A new setup starts with 30 questions, all categories, mixed types, and medium difficulty. Choosing an unrestricted option omits that filter from the request.
+
+Questions load when a game starts. A loading indicator appears during the request, and failures show retry and Change settings buttons. Each question accepts one answer and awards one point for a correct choice. Continue advances to the next question; Play Again requests a new round with the same settings and resets the score after the request succeeds. Change settings (after an error) or Build a different round (after finishing) returns to setup with the player's selections.
+
+Some category, type, and difficulty combinations have fewer questions than requested. The app reports this and suggests reducing the count or changing the filters. It does not silently change the requested round. Requests use Base64 encoding so punctuation and Unicode appear as plain text. Open Trivia DB limits question requests to one per IP address every five seconds. A retry during that window can show a rate-limit message. See the [API documentation](https://opentdb.com/api_config.php) for response codes and request options, and the [category endpoint](https://opentdb.com/api_category.php) for available categories.
+
+Scores are kept for the current game only. There is no offline question bank or saved game history.
+
+## Check changes
+
+Run the core tests from the repository root:
+
+```sh
+swift test
+```
+
+The tests use local responses and do not call the live API. They cover count validation, request filters, category loading and retry, both question formats, scoring, answer selection, progress, replay settings, cancellation, text decoding, HTTP failures, API rate limits, and unavailable question combinations.
+
+Build for the iOS simulator without device signing:
+
+```sh
+xcodebuild -project Trivia.xcodeproj -scheme Trivia \
+  -configuration Debug -destination 'generic/platform=iOS Simulator' \
+  CODE_SIGNING_ALLOWED=NO build
+```
+
+For a manual check, try counts of 1 and 50, then empty text, 0, and 51. Choose a category and true/false questions, finish a round, replay, and return to change settings. Try loading with the network disconnected. Also check large text sizes, a narrow screen, VoiceOver answer selection, and Reduce Motion during the splash screen.
+
+## Credits
+
+Questions come from [Open Trivia DB](https://opentdb.com/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+[Original game recording](https://user-images.githubusercontent.com/105057858/201753633-d30b3acb-2619-4cd9-9b70-b7c50ce67d3d.mov)
