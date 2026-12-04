@@ -12,13 +12,15 @@ The round setup screen in light and dark mode:
 
 <img src="Screenshots/setup-light.png" alt="Trivia round setup in light mode" width="300"> <img src="Screenshots/setup-dark.png" alt="Trivia round setup in dark mode" width="300">
 
-[Answer feedback after a wrong choice](Screenshots/answer-feedback.png)
+Answer feedback after a wrong choice:
+
+<img src="Screenshots/answer-feedback.png" alt="A locked answer with an X on Jupiter and a check on the correct answer, Mars" width="300">
 
 ## Run the app
 
 1. Open `Trivia.xcodeproj` in Xcode.
 2. Choose the `Trivia` scheme and an iPhone or iPad simulator.
-3. Run the app. It requires iOS 16.1 or later and an internet connection to load questions.
+3. Run the app. The app target uses Xcode’s recommended iOS deployment target (`RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET`), which can vary with the installed Xcode version. Choose a simulator supported by that target. An internet connection is required to load categories and questions.
 
 For a physical device, select your signing team in the app target's Signing & Capabilities settings. No API key or third-party dependencies are needed.
 
