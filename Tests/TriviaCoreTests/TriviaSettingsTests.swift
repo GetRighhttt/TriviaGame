@@ -2,6 +2,9 @@ import XCTest
 @testable import TriviaCore
 
 /// Checks question count validation against the API limits.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-10-29
 final class TriviaSettingsTests: XCTestCase {
     func testCountAcceptsWholeNumbersWithinAPILimit() {
         XCTAssertEqual(TriviaSettings.questionCount(from: "1"), 1)

@@ -1,6 +1,9 @@
 import Foundation
 
 /// Decodes the response wrapper and question data from Open Trivia DB.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-10-29
 struct TriviaData: Decodable {
     let responseCode: Int
     let results: [Question]

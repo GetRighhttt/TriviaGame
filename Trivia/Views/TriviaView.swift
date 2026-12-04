@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Switches between loading, gameplay, and results for the requested round.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-10-29
 struct TriviaView: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var triviaManager: TriviaManager

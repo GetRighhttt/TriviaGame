@@ -2,6 +2,9 @@
 import PackageDescription
 
 /// Builds the quiz models and services separately so their tests can run without the SwiftUI app.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-10-29
 let package = Package(
     name: "TriviaCore",
     platforms: [.iOS(.v16), .macOS(.v12)],

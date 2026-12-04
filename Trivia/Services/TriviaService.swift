@@ -1,6 +1,9 @@
 import Foundation
 
 /// Defines the question source so the round can be tested without a network call.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-10-29
 protocol TriviaLoading {
     func fetchQuestions(settings: TriviaSettings) async throws -> [TriviaData.Question]
 }

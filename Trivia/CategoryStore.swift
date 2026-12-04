@@ -2,6 +2,9 @@ import Combine
 import Foundation
 
 /// Loads and caches categories so returning to setup uses the existing results.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-10-29
 @MainActor
 final class CategoryStore: ObservableObject {
     @Published private(set) var categories: [TriviaCategory] = []

@@ -2,6 +2,9 @@ import Combine
 import Foundation
 
 /// Owns a round from loading through scoring and accepts only one answer per question.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-10-29
 @MainActor
 final class TriviaManager: ObservableObject {
     @Published private(set) var isLoading = false

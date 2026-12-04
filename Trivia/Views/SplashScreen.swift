@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Displays the launch artwork before opening quiz setup.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-10-29
 struct SplashScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isActive = false

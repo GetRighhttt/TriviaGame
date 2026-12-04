@@ -2,6 +2,9 @@ import XCTest
 @testable import TriviaCore
 
 /// Covers scoring, advancing through a round, and replaying with the same settings.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-10-29
 final class TriviaManagerTests: XCTestCase {
     @MainActor
     func testOnlyCurrentAnswerCanScoreOnce() async throws {
