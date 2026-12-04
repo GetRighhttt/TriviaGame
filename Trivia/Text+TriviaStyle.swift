@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Defines the colors and type styles shared by setup and gameplay.
 enum TriviaTheme {
     static let accent = Color(red: 0.38, green: 0.29, blue: 0.76)
     static let highlight = Color(uiColor: UIColor { traits in

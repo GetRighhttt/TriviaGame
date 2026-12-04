@@ -1,6 +1,7 @@
 import XCTest
 @testable import TriviaCore
 
+/// Covers scoring, advancing through a round, and replaying with the same settings.
 final class TriviaManagerTests: XCTestCase {
     @MainActor
     func testOnlyCurrentAnswerCanScoreOnce() async throws {

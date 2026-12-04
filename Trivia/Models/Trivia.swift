@@ -1,5 +1,6 @@
 import Foundation
 
+/// Decodes the response wrapper and question data from Open Trivia DB.
 struct TriviaData: Decodable {
     let responseCode: Int
     let results: [Question]

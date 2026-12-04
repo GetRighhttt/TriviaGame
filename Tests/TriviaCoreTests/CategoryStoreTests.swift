@@ -1,6 +1,7 @@
 import XCTest
 @testable import TriviaCore
 
+/// Covers category caching, retries, and cancellation.
 final class CategoryStoreTests: XCTestCase {
     @MainActor
     func testFailedCategoryLoadCanRetryAndSuccessIsCached() async {

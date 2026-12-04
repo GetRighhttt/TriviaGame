@@ -1,6 +1,7 @@
 import Combine
 import Foundation
 
+/// Loads and caches categories so returning to setup uses the existing results.
 @MainActor
 final class CategoryStore: ObservableObject {
     @Published private(set) var categories: [TriviaCategory] = []

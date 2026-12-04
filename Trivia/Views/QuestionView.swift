@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Shows the current question, its answers, and the controls for advancing after a response.
 struct QuestionView: View {
     @EnvironmentObject private var triviaManager: TriviaManager
 

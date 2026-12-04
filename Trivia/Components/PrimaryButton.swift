@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Applies the shared style for primary quiz actions.
 struct PrimaryButton: View {
     let text: String
     var background: Color = TriviaTheme.accent

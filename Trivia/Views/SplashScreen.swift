@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Displays the launch artwork before opening quiz setup.
 struct SplashScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isActive = false

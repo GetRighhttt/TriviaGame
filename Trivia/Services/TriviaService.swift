@@ -1,5 +1,6 @@
 import Foundation
 
+/// Defines the question source so the round can be tested without a network call.
 protocol TriviaLoading {
     func fetchQuestions(settings: TriviaSettings) async throws -> [TriviaData.Question]
 }
@@ -8,6 +9,7 @@ protocol TriviaCategoryLoading {
     func fetchCategories() async throws -> [TriviaCategory]
 }
 
+/// Builds Open Trivia DB requests and decodes question text before handing it to the round.
 struct TriviaService: TriviaLoading, TriviaCategoryLoading {
     private let session: URLSession
 

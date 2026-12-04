@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Shows how far the player has advanced through the current round.
 struct ProgressBar: View {
     let progress: Double
 

@@ -1,6 +1,7 @@
 import Combine
 import Foundation
 
+/// Owns a round from loading through scoring and accepts only one answer per question.
 @MainActor
 final class TriviaManager: ObservableObject {
     @Published private(set) var isLoading = false

@@ -1,6 +1,7 @@
 // swift-tools-version: 5.7
 import PackageDescription
 
+/// Builds the quiz models and services separately so their tests can run without the SwiftUI app.
 let package = Package(
     name: "TriviaCore",
     platforms: [.iOS(.v16), .macOS(.v12)],

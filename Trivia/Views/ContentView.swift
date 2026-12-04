@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Collects the category, difficulty, type, and question count before starting a round.
 struct ContentView: View {
     @StateObject private var categoryStore = CategoryStore()
     @State private var questionCount = "30"

@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Shows an answer's selection and correctness after the player responds.
 struct AnswerView: View {
     @EnvironmentObject private var triviaManager: TriviaManager
     let answer: Answer

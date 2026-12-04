@@ -1,6 +1,7 @@
 import XCTest
 @testable import TriviaCore
 
+/// Checks request filters, text decoding, and errors from Open Trivia DB.
 final class TriviaServiceTests: XCTestCase {
     override func tearDown() {
         StubURLProtocol.handler = nil

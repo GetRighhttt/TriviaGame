@@ -1,5 +1,6 @@
 import Foundation
 
+/// Holds the selected filters and question count used to request a quiz round.
 struct TriviaSettings: Hashable {
     static let questionCountRange = 1...50
 
