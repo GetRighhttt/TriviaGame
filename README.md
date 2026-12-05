@@ -8,9 +8,9 @@ Players choose the number of questions, category, question type, and difficulty.
 
 ## Screenshots
 
-Round setup on an iPhone 17 Pro at the default and largest accessibility text sizes.
+Round setup at the default and largest accessibility text sizes, followed by answer feedback in a sample round.
 
-<img src="Screenshots/setup-dark.png" alt="Trivia setup with the editable round length and presets in a row" width="300"> <img src="Screenshots/setup-accessibility.png" alt="Trivia setup at the largest accessibility text size, with round length presets stacked vertically" width="300">
+<img src="Screenshots/setup-dark.png" alt="Trivia setup with the editable round length and presets in a row" width="240"> <img src="Screenshots/setup-accessibility.png" alt="Trivia setup at the largest accessibility text size, with round length presets stacked vertically" width="240"> <img src="Screenshots/answer-feedback.png" alt="A selected wrong answer marked with an X and the correct answer marked with a check" width="240">
 
 ## Run the app
 
@@ -70,5 +70,7 @@ For a manual check, try counts of 1 and 50, then empty text, 0, and 51. Choose a
 ## Credits
 
 Questions come from [Open Trivia DB](https://opentdb.com/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The [Cartoon Trivia archive](https://github.com/GetRighhttt/TriviaGame/tree/legacy/cartoon-trivia) has the original source, welcome screen, and setup instructions.
 
 [Original game recording](https://user-images.githubusercontent.com/105057858/201753633-d30b3acb-2619-4cd9-9b70-b7c50ce67d3d.mov)
