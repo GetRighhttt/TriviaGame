@@ -14,7 +14,7 @@ final class TriviaManagerTests: XCTestCase {
         XCTAssertEqual(manager.index, 0)
 
         await manager.fetchTrivia()
-        XCTAssertNil(manager.errorMessage)
+        XCTAssertNil(manager.loadFailure)
         XCTAssertEqual(manager.progress, 0.5)
         manager.navigateToNextQuestion()
         XCTAssertEqual(manager.index, 0)
@@ -55,12 +55,12 @@ final class TriviaManagerTests: XCTestCase {
         XCTAssertTrue(manager.reachedEnd)
 
         await manager.fetchTrivia()
-        XCTAssertNotNil(manager.errorMessage)
+        XCTAssertEqual(manager.loadFailure?.recovery, .retry)
         XCTAssertFalse(manager.isLoading)
         XCTAssertEqual(manager.score, 1)
 
         await manager.fetchTrivia()
-        XCTAssertNil(manager.errorMessage)
+        XCTAssertNil(manager.loadFailure)
         XCTAssertFalse(manager.reachedEnd)
         XCTAssertFalse(manager.answerSelected)
         XCTAssertEqual(manager.score, 0)
@@ -72,10 +72,19 @@ final class TriviaManagerTests: XCTestCase {
     func testEmptyResponseShowsErrorWithoutInvalidProgress() async {
         let manager = TriviaManager(service: StubTriviaService([.success([])]))
         await manager.fetchTrivia()
-        XCTAssertNotNil(manager.errorMessage)
+        XCTAssertEqual(manager.loadFailure?.recovery, .changeSettings)
         XCTAssertFalse(manager.isLoading)
         XCTAssertFalse(manager.hasQuestions)
         XCTAssertEqual(manager.progress, 0)
+    }
+
+    @MainActor
+    func testInsufficientQuestionsPromptsForDifferentSettings() async {
+        let error = TriviaError.api(1)
+        let manager = TriviaManager(service: StubTriviaService([.failure(error)]))
+        await manager.fetchTrivia()
+        XCTAssertEqual(manager.loadFailure?.recovery, .changeSettings)
+        XCTAssertEqual(manager.loadFailure?.message, error.localizedDescription)
     }
 
     @MainActor
@@ -84,7 +93,7 @@ final class TriviaManagerTests: XCTestCase {
             .failure(CancellationError()), .success([question()])
         ]))
         await manager.fetchTrivia()
-        XCTAssertNil(manager.errorMessage)
+        XCTAssertNil(manager.loadFailure)
         XCTAssertFalse(manager.isLoading)
         await manager.fetchTrivia()
         XCTAssertTrue(manager.hasQuestions)

@@ -7,8 +7,27 @@ import Foundation
 /// - Since: 2026-10-29
 @MainActor
 final class TriviaManager: ObservableObject {
+    struct AnswerRow: Identifiable {
+        enum State {
+            case available
+            case locked
+            case correct
+            case incorrect
+        }
+
+        let id: UUID
+        let text: String
+        let marker: String
+        let state: State
+    }
+
+    struct AnswerFeedback: Equatable {
+        let message: String
+        let isCorrect: Bool
+    }
+
     @Published private(set) var isLoading = false
-    @Published private(set) var errorMessage: String?
+    @Published private(set) var loadFailure: TriviaLoadFailure?
     @Published private(set) var index = 0
     @Published private(set) var reachedEnd = false
     @Published private(set) var selectedAnswerID: UUID?
@@ -22,6 +41,39 @@ final class TriviaManager: ObservableObject {
     private var questions: [TriviaData.Question] = []
 
     var answerSelected: Bool { selectedAnswerID != nil }
+    var answerRows: [AnswerRow] {
+        answerChoices.enumerated().map { index, answer in
+            let state: AnswerRow.State
+            if !answerSelected {
+                state = .available
+            } else if answer.isCorrect {
+                state = .correct
+            } else if answer.id == selectedAnswerID {
+                state = .incorrect
+            } else {
+                state = .locked
+            }
+            return AnswerRow(
+                id: answer.id,
+                text: answer.text,
+                marker: String(UnicodeScalar(65 + index) ?? "•"),
+                state: state
+            )
+        }
+    }
+
+    var answerFeedback: AnswerFeedback? {
+        guard let selectedAnswerID,
+              let correctAnswer = answerChoices.first(where: \.isCorrect) else { return nil }
+        if selectedAnswerID == correctAnswer.id {
+            return AnswerFeedback(message: String(localized: "Correct."), isCorrect: true)
+        }
+        return AnswerFeedback(
+            message: String(localized: "Incorrect. The correct answer is \(correctAnswer.text)."),
+            isCorrect: false
+        )
+    }
+
     var hasQuestions: Bool { !questions.isEmpty }
     var progress: Double { length == 0 ? 0 : Double(index + 1) / Double(length) }
 
@@ -33,7 +85,7 @@ final class TriviaManager: ObservableObject {
     func fetchTrivia() async {
         guard !isLoading else { return }
         isLoading = true
-        errorMessage = nil
+        loadFailure = nil
         defer { isLoading = false }
 
         do {
@@ -50,7 +102,7 @@ final class TriviaManager: ObservableObject {
             // Leaving the game cancels its view task; returning can load again.
             guard !Task.isCancelled, !(error is CancellationError),
                   (error as? URLError)?.code != .cancelled else { return }
-            errorMessage = error.localizedDescription
+            loadFailure = TriviaLoadFailure(error: error)
         }
     }
 
@@ -65,8 +117,12 @@ final class TriviaManager: ObservableObject {
     }
 
     func chooseAnswer(answer: Answer) {
+        chooseAnswer(id: answer.id)
+    }
+
+    func chooseAnswer(id: UUID) {
         guard !answerSelected, !reachedEnd, !isLoading,
-              let choice = answerChoices.first(where: { $0.id == answer.id }) else { return }
+              let choice = answerChoices.first(where: { $0.id == id }) else { return }
         selectedAnswerID = choice.id
         if choice.isCorrect {
             score += 1
@@ -78,5 +134,25 @@ final class TriviaManager: ObservableObject {
         let currentQuestion = questions[index]
         question = currentQuestion.question
         answerChoices = currentQuestion.answers
+    }
+}
+
+struct TriviaLoadFailure {
+    enum Recovery {
+        case changeSettings
+        case retry
+    }
+
+    let message: String
+    let recovery: Recovery
+
+    init(error: Error) {
+        message = error.localizedDescription
+        switch error as? TriviaError {
+        case .api(1), .api(2), .noQuestions, .invalidQuestionCount:
+            recovery = .changeSettings
+        default:
+            recovery = .retry
+        }
     }
 }

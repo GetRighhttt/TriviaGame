@@ -8,13 +8,9 @@ Players choose the number of questions, category, question type, and difficulty.
 
 ## Screenshots
 
-The round setup screen in light and dark mode:
+Round setup on an iPhone 17 Pro at the default and largest accessibility text sizes.
 
-<img src="Screenshots/setup-light.png" alt="Trivia round setup in light mode" width="300"> <img src="Screenshots/setup-dark.png" alt="Trivia round setup in dark mode" width="300">
-
-Answer feedback after a wrong choice:
-
-<img src="Screenshots/answer-feedback.png" alt="A locked answer with an X on Jupiter and a check on the correct answer, Mars" width="300">
+<img src="Screenshots/setup-dark.png" alt="Trivia setup with the editable round length and presets in a row" width="300"> <img src="Screenshots/setup-accessibility.png" alt="Trivia setup at the largest accessibility text size, with round length presets stacked vertically" width="300">
 
 ## Run the app
 
@@ -39,11 +35,13 @@ The Xcode project compiles the app directly. `Package.swift` makes the models, s
 
 ## Game behavior
 
-The setup screen accepts a whole number from 1 to 50, with shortcuts for 10, 20, 30, and 50 questions. Tap the number to enter a custom count. Categories open in a searchable sheet; format and difficulty use selection buttons. The play button stays disabled for empty, invalid, or out-of-range input. Categories load from the API and include an All categories option. If category loading fails, players can retry or play with all categories.
+The setup screen accepts a whole number from 1 to 50, with shortcuts for 10, 20, 30, and 50 questions. Tap the count field or its pencil icon to enter a custom count. Categories open in a searchable sheet. Format and difficulty use selection buttons. The play button stays disabled for empty, invalid, or out-of-range input. Categories load from the API and include an All categories option. If category loading fails, players can retry or play with all categories.
 
 Question types are Mixed, Multiple choice, and True or false. Difficulty can be Any difficulty, Easy, Medium, or Hard. A new setup starts with 30 questions, all categories, mixed types, and medium difficulty. Choosing an unrestricted option omits that filter from the request.
 
-Questions load when a game starts. A loading indicator appears during the request, and failures show retry and Change settings buttons. Each question accepts one answer and awards one point for a correct choice. After an answer is locked in, a check marks the correct choice and an X marks a wrong choice you picked. Continue advances to the next question. Play Again requests a new round with the same settings and resets the score after the request succeeds. Change settings (after an error) or Build a different round (after finishing) returns to setup with the player's selections.
+Questions load when a game starts. A loading indicator appears during the request. If too few questions match, **Change settings** takes the player back to setup with their selections. Other load failures can offer **Try again**.
+
+Each question accepts one answer and awards one point for a correct choice. A check marks the correct choice and an X marks an incorrect choice the player picked. The app shows and announces the result to VoiceOver, including the correct answer after a miss. **Next question** opens the next prompt at the top of the screen. **Play again** requests a new round with the same settings and resets the score once it loads. **Build a different round** returns to setup.
 
 Some category, type, and difficulty combinations have fewer questions than requested. The app reports this and suggests reducing the count or changing the filters. It does not silently change the requested round. Requests use Base64 encoding so punctuation and Unicode appear as plain text. Open Trivia DB limits question requests to one per IP address every five seconds. A retry during that window can show a rate-limit message. See the [API documentation](https://opentdb.com/api_config.php) for response codes and request options, and the [category endpoint](https://opentdb.com/api_category.php) for available categories.
 

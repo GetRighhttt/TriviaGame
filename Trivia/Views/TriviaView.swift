@@ -17,17 +17,8 @@ struct TriviaView: View {
         Group {
             if triviaManager.isLoading {
                 loadingView
-            } else if let message = triviaManager.errorMessage {
-                ScrollView {
-                    VStack(spacing: 24) {
-                        Image(systemName: "wifi.exclamationmark").font(.largeTitle).foregroundStyle(TriviaTheme.highlight)
-                        Text("Let's try that again").triviaTitle()
-                        Text(message).foregroundStyle(.secondary)
-                        Button { gameID = UUID() } label: { PrimaryButton(text: "Try again") }
-                        Button("Change settings") { dismiss() }.font(.headline)
-                    }
-                    .padding(24).frame(maxWidth: 600).frame(maxWidth: .infinity)
-                }
+            } else if let failure = triviaManager.loadFailure {
+                loadFailureView(failure)
             } else if triviaManager.reachedEnd {
                 ScrollView {
                     VStack(spacing: 28) {
@@ -64,6 +55,28 @@ struct TriviaView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(TriviaTheme.background.ignoresSafeArea())
         .task(id: gameID) { await triviaManager.fetchTrivia() }
+    }
+
+    private func loadFailureView(_ failure: TriviaLoadFailure) -> some View {
+        let needsDifferentSettings = failure.recovery == .changeSettings
+        let title: LocalizedStringKey = needsDifferentSettings ? "Adjust your round" : "Let's try that again"
+        return ScrollView {
+            VStack(spacing: 24) {
+                Image(systemName: needsDifferentSettings ? "slider.horizontal.3" : "wifi.exclamationmark")
+                    .font(.largeTitle)
+                    .foregroundStyle(TriviaTheme.highlight)
+                    .accessibilityHidden(true)
+                Text(title).triviaTitle()
+                Text(failure.message).foregroundStyle(.secondary)
+                if needsDifferentSettings {
+                    Button { dismiss() } label: { PrimaryButton(text: "Change settings") }
+                } else {
+                    Button { gameID = UUID() } label: { PrimaryButton(text: "Try again") }
+                    Button("Change settings") { dismiss() }.font(.headline)
+                }
+            }
+            .padding(24).frame(maxWidth: 600).frame(maxWidth: .infinity)
+        }
     }
 
     private var loadingView: some View {

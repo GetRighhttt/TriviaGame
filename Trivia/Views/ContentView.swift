@@ -13,6 +13,12 @@ struct ContentView: View {
     @State private var categoryLoadID = UUID()
     @State private var showsCategories = false
     @FocusState private var isEditingCount: Bool
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .largeTitle) private var countFieldWidth: CGFloat = 116
+    @ScaledMetric(relativeTo: .subheadline) private var countFieldAccessoryInset: CGFloat = 36
+    @ScaledMetric(relativeTo: .subheadline) private var countPresetWidth: CGFloat = 48
+    @ScaledMetric(relativeTo: .subheadline) private var formatTileWidth: CGFloat = 94
+    @ScaledMetric(relativeTo: .subheadline) private var difficultyTileWidth: CGFloat = 70
 
     private var settings: TriviaSettings? {
         guard let count = TriviaSettings.questionCount(from: questionCount) else { return nil }
@@ -31,7 +37,7 @@ struct ContentView: View {
                     countCard
 
                     VStack(alignment: .leading, spacing: 16) {
-                        sectionLabel("01", "Pick a topic")
+                        Text("Pick a topic").font(.headline).accessibilityAddTraits(.isHeader)
                         Button {
                             isEditingCount = false
                             showsCategories = true
@@ -42,14 +48,10 @@ struct ContentView: View {
                                     .foregroundStyle(TriviaTheme.highlight)
                                     .frame(width: 46, height: 46)
                                     .background(TriviaTheme.accent.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(settings?.category?.name ?? "All categories")
-                                        .font(.headline)
-                                        .foregroundStyle(.primary)
-                                        .multilineTextAlignment(.leading)
-                                    Text("Find your specialty, or mix it up")
-                                        .font(.caption).foregroundStyle(.secondary)
-                                }
+                                Text(settings?.category?.name ?? "All categories")
+                                    .font(.headline)
+                                    .foregroundStyle(.primary)
+                                    .multilineTextAlignment(.leading)
                                 Spacer(minLength: 0)
                                 Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(.secondary)
                             }
@@ -65,8 +67,8 @@ struct ContentView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 14) {
-                        sectionLabel("02", "Choose a format")
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 94), spacing: 10)], spacing: 10) {
+                        Text("Choose a format").font(.headline).accessibilityAddTraits(.isHeader)
+                        setupGrid(columns: TriviaSettings.QuestionType.allCases.count, minimum: formatTileWidth, spacing: 10) {
                             ForEach(TriviaSettings.QuestionType.allCases) { type in
                                 Button { questionType = type } label: {
                                     VStack(spacing: 10) {
@@ -74,7 +76,9 @@ struct ContentView: View {
                                             .font(.title3.weight(.medium))
                                         Text(type == .any ? "Mixed" : type == .multipleChoice ? "Choices" : "True / false")
                                             .font(.subheadline.weight(.semibold))
+                                            .multilineTextAlignment(.center)
                                     }
+                                    .padding(.horizontal, 8)
                                     .frame(maxWidth: .infinity, minHeight: 78)
                                     .padding(.vertical, 8)
                                     .foregroundStyle(questionType == type ? .white : Color.primary)
@@ -88,12 +92,15 @@ struct ContentView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 14) {
-                        sectionLabel("03", "Set the challenge")
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 70), spacing: 8)], spacing: 8) {
+                        Text("Set the challenge").font(.headline).accessibilityAddTraits(.isHeader)
+                        setupGrid(columns: TriviaSettings.Difficulty.allCases.count, minimum: difficultyTileWidth, spacing: 8) {
                             ForEach(TriviaSettings.Difficulty.allCases) { level in
                                 Button { difficulty = level } label: {
                                     Text(level == .any ? "Any" : level.title)
                                         .font(.subheadline.weight(.semibold))
+                                        .multilineTextAlignment(.center)
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 8)
                                         .frame(maxWidth: .infinity, minHeight: 46)
                                         .foregroundStyle(difficulty == level ? TriviaTheme.highlight : Color.secondary)
                                         .background(difficulty == level ? TriviaTheme.accent.opacity(0.12) : TriviaTheme.surface, in: Capsule())
@@ -143,25 +150,15 @@ struct ContentView: View {
 
     private var countCard: some View {
         VStack(alignment: .leading, spacing: 18) {
-            HStack(alignment: .center) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Round length").font(.headline)
-                    Text("A quick quiz or a real challenge.")
-                        .font(.caption).foregroundStyle(.white.opacity(0.65))
-                }
-                Spacer()
-                TextField("30", text: $questionCount)
-                    .font(.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit())
-                    .keyboardType(.numberPad)
-                    .multilineTextAlignment(.trailing)
-                    .frame(width: 80)
-                    .frame(minHeight: 48)
-                    .foregroundStyle(TriviaTheme.lime)
-                    .focused($isEditingCount)
-                    .accessibilityLabel("Number of questions")
+            countHeaderLayout {
+                Text("Round length")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                countField
             }
-            HStack(spacing: 8) {
-                ForEach([10, 20, 30, 50], id: \.self) { count in
+            setupGrid(columns: countPresets.count, minimum: countPresetWidth, spacing: 8) {
+                ForEach(countPresets, id: \.self) { count in
                     Button {
                         questionCount = String(count)
                         isEditingCount = false
@@ -177,7 +174,7 @@ struct ContentView: View {
                     .accessibilityAddTraits(Int(questionCount) == count ? .isSelected : [])
                 }
             }
-            Text(settings == nil ? "Enter a whole number from 1 to 50." : "Tap the number to enter any amount from 1 to 50.")
+            Text(settings == nil ? "Enter a whole number from 1 to 50." : "Custom count: 1 to 50 questions")
                 .font(.caption2)
                 .foregroundStyle(settings == nil ? TriviaTheme.lime : .white.opacity(0.65))
         }
@@ -186,10 +183,71 @@ struct ContentView: View {
         .background(TriviaTheme.ink, in: RoundedRectangle(cornerRadius: 28))
     }
 
-    private func sectionLabel(_ number: String, _ title: String) -> some View {
-        HStack(spacing: 10) {
-            Text(number).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-            Text(title).font(.headline)
+    private var countHeaderLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 12))
+    }
+
+    private var countField: some View {
+        let shape = RoundedRectangle(cornerRadius: 14)
+        return TextField("", text: $questionCount, prompt: Text("30").foregroundColor(TriviaTheme.lime.opacity(0.6)))
+            .font(.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit())
+            .keyboardType(.numberPad)
+            .multilineTextAlignment(.trailing)
+            .foregroundStyle(TriviaTheme.lime)
+            .tint(TriviaTheme.lime)
+            .focused($isEditingCount)
+            .accessibilityLabel("Number of questions")
+            .padding(.trailing, countFieldAccessoryInset)
+            .padding(.leading, 12)
+            .padding(.vertical, 4)
+            .frame(minHeight: 48)
+            .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : countFieldWidth)
+            .background(.white.opacity(0.08), in: shape)
+            .overlay {
+                shape.strokeBorder(TriviaTheme.lime.opacity(isEditingCount ? 1 : 0.5), lineWidth: 1)
+                    .allowsHitTesting(false)
+            }
+            .overlay(alignment: .trailing) {
+                Image(systemName: "pencil")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(TriviaTheme.lime)
+                    .padding(.trailing, 12)
+                    .accessibilityHidden(true)
+                    .allowsHitTesting(false)
+            }
+            .contentShape(shape)
+            .simultaneousGesture(TapGesture().onEnded { isEditingCount = true })
+    }
+
+    private var countPresets: [Int] { [10, 20, 30, 50] }
+
+    @ViewBuilder
+    private func setupGrid<Content: View>(
+        columns: Int,
+        minimum: CGFloat,
+        spacing: CGFloat,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        let content = content()
+
+        let grid = { (columnCount: Int) in
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: spacing), count: columnCount), spacing: spacing) {
+                content
+            }
+        }
+
+        if dynamicTypeSize.isAccessibilitySize {
+            grid(1)
+        } else {
+            ViewThatFits(in: .horizontal) {
+                grid(columns)
+                    .frame(minWidth: CGFloat(columns) * minimum + CGFloat(columns - 1) * spacing)
+                grid(2)
+                    .frame(minWidth: 2 * minimum + spacing)
+                grid(1)
+            }
         }
     }
 }

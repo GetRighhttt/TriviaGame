@@ -27,11 +27,15 @@ struct QuestionView: View {
                     .padding(.vertical, 12)
                     .accessibilityAddTraits(.isHeader)
                 VStack(spacing: 12) {
-                    ForEach(triviaManager.answerChoices) { answer in AnswerView(answer: answer) }
+                    ForEach(triviaManager.answerRows) { answer in
+                        AnswerView(answer: answer) { triviaManager.chooseAnswer(id: answer.id) }
+                    }
                 }
-                if triviaManager.answerSelected {
-                    Label("Answer locked in", systemImage: "lock.fill")
-                        .font(.caption).foregroundStyle(.secondary)
+                if let feedback = triviaManager.answerFeedback {
+                    Label(feedback.message, systemImage: feedback.isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .multilineTextAlignment(.leading)
                 } else {
                     Text("Choose one answer to continue.").font(.caption).foregroundStyle(.secondary)
                 }
@@ -39,6 +43,13 @@ struct QuestionView: View {
             .frame(maxWidth: 600)
             .padding(24)
             .frame(maxWidth: .infinity)
+        }
+        // Start each question with a fresh scroll position while keeping the footer in place.
+        .id(triviaManager.index)
+        .onChange(of: triviaManager.answerFeedback) { feedback in
+            if let feedback {
+                UIAccessibility.post(notification: .announcement, argument: feedback.message)
+            }
         }
         .safeAreaInset(edge: .bottom) {
             Button { triviaManager.navigateToNextQuestion() } label: {
