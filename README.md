@@ -71,6 +71,6 @@ For a manual check, try counts of 1 and 50, then empty text, 0, and 51. Choose a
 
 Questions come from [Open Trivia DB](https://opentdb.com/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-The [Cartoon Trivia archive](https://github.com/GetRighhttt/TriviaGame/tree/legacy/cartoon-trivia) has the original source, welcome screen, and setup instructions.
+The [Cartoon Trivia README](docs/cartoon-trivia/README.md) shows the original welcome screen and explains how to run the 2022 version.
 
 [Original game recording](https://user-images.githubusercontent.com/105057858/201753633-d30b3acb-2619-4cd9-9b70-b7c50ce67d3d.mov)
