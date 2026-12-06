@@ -1,5 +1,7 @@
 # Trivia
 
+![Trivia artwork with purple answer tiles and a lime checkmark](docs/readme-header.jpg)
+
 <img src="Trivia/Assets.xcassets/AppIcon.appiconset/TriviaIcon.png" alt="Trivia app icon with a checked lime answer on a purple background" width="96" height="96">
 
 A SwiftUI trivia game I built in 2022 as one of my first iOS projects. About four years later, I refactored the code and refreshed the interface, expanding the original cartoon trivia game to support more topics and round settings.
